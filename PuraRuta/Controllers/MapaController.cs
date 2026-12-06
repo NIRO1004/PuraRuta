@@ -22,7 +22,7 @@ namespace PuraRuta.Controllers
                 .Include(e => e.IdCategoriaNavigation)
                 .Include(e => e.IdDireccionNavigation)
                 .Include(e => e.FotoExperiencia)
-                .Where(e => e.Estado == true)
+                .Where(e => e.Estado && e.IdComunidadNavigation.Estado)
                 .ToListAsync();
 
             return View(experiencias);

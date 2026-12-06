@@ -28,8 +28,7 @@ namespace PuraRuta.Controllers
                     .ThenInclude(d => d.IdDistritoNavigation)
                         .ThenInclude(d => d.IdCantonNavigation)
                             .ThenInclude(c => c.IdProvinciaNavigation)
-                .Where(e => e.Estado == true);
-
+                .Where(e => e.Estado && e.IdComunidadNavigation.Estado);
             if (categoriaId.HasValue)
             {
                 consulta = consulta.Where(e =>
@@ -88,7 +87,10 @@ namespace PuraRuta.Controllers
                     .ThenInclude(d => d.IdDistritoNavigation)
                         .ThenInclude(d => d.IdCantonNavigation)
                             .ThenInclude(c => c.IdProvinciaNavigation)
-                .FirstOrDefaultAsync(e => e.IdExperiencia == id && e.Estado);
+                .FirstOrDefaultAsync(e =>
+                    e.IdExperiencia == id &&
+                    e.Estado &&
+                    e.IdComunidadNavigation.Estado);
 
             if (experiencia == null)
             {

@@ -25,13 +25,17 @@ namespace PuraRuta.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var comunidades = await _context.Comunidads.AsNoTracking()
+            var comunidades = await _context.Comunidads
+                .AsNoTracking()
+                .Where(c => c.Estado)
                 .Include(c => c.FotoComunidads)
                 .Include(c => c.IdDireccionNavigation)
                     .ThenInclude(d => d.IdDistritoNavigation)
                         .ThenInclude(d => d.IdCantonNavigation)
                             .ThenInclude(c => c.IdProvinciaNavigation)
-                .OrderBy(c => c.Nombre).ToListAsync();
+                .OrderBy(c => c.Nombre)
+                .ToListAsync();
+
             return View(comunidades);
         }
 
